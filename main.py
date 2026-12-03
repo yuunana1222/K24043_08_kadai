@@ -31,8 +31,15 @@ def janken_play():
     hand = request.form.get("hand", None)
 
     # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
-
+    is_settai = request.form.get("is_settai")
+    if is_settai:
+        if hand is None:
+            hand = "rock"   # 後出しでもグー扱い
+        lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+        cpu = lose_hand.get(hand)   # 必ず負ける手
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
+        is_win = False
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
@@ -40,27 +47,31 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
             result_message = "後出しはダメです。"
 
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
-    return render_template('janken_play.html',
+        return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 
 if __name__ == '__main__':
