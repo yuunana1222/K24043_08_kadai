@@ -17,6 +17,22 @@
             {% endfor %}
         </div>
         <p class="message">{{ message }}</p>
+        {% if rokusei %}
+        <section class="rokusei">
+            <h2>六星占術</h2>
+            <p>あなたは <strong>{{ rokusei.star }}（{{ rokusei.sign }}）</strong>{% if rokusei.reigou %}の霊合星人{% endif %}です</p>
+            {% if rokusei.in_daisakkai %}
+            <p class="warn">今まさに大殺界の真っ最中です</p>
+            {% else %}
+            <p>次の大殺界はこちら</p>
+            {% endif %}
+            <ul>
+                <li>{{ rokusei.years[0] }}年：陰影</li>
+                <li>{{ rokusei.years[1] }}年：停止</li>
+                <li>{{ rokusei.years[2] }}年：減退</li>
+            </ul>
+        </section>
+        {% endif %}
         <button type="button" onclick="window.history.back(); return false;">もう一度占う</button>
     </main>
 </body>
