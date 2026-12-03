@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のこよみ占い - 結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <main class="card rank-{{ rank }}{% if is_error %} error{% endif %}">
+        <h1>占い結果</h1>
+        {% if name %}<p class="name">{{ name }} さんの今日の運勢</p>{% endif %}
+        <p class="rank">レベル <span>{{ rank }}</span> / 5</p>
+        <div class="meter">
+            {% for i in range(1, 6) %}
+            <div class="cell{% if i <= rank %} on{% endif %}"></div>
+            {% endfor %}
+        </div>
+        <p class="message">{{ message }}</p>
+        <button type="button" onclick="window.history.back(); return false;">もう一度占う</button>
+    </main>
+</body>
+</html>

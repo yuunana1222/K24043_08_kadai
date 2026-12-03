@@ -80,6 +80,34 @@ def uranai():
     return render_template('uranai_form.html')
 
 
+
+URANAI_MESSAGES = {
+    5: "最高の一日！やりたかったことに挑戦してみよう。",
+    4: "いい流れが来ています。人に話しかけると吉。",
+    3: "おだやかな一日。いつものペースでOK。",
+    2: "ちょっと慎重に。持ち物と予定を再確認しよう。",
+    1: "今日は充電の日。無理せず早めに休もう。",
+}
+
+# 5. 占い結果の表示
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "").strip()
+    try:
+        if not name:
+            raise ValueError("名前が未入力")
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")  # 未入力・不正な日付もValueError
+    except ValueError:
+        return render_template('uranai_play.html', name=name, rank=1,
+                               message="入力不備で占えませんでした", is_error=True)
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+    index = (abs(today_int - birth_int) * len(name)) % 5
+    rank = [5, 1, 3, 2, 4][index]
+    return render_template('uranai_play.html', name=name, rank=rank,
+                           message=URANAI_MESSAGES[rank], is_error=False)
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
