@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のこよみ占い - 結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <main class="card rank-{{ rank }}{% if is_error %} error{% endif %}">
+        <h1>占い結果</h1>
+        {% if name %}<p class="name">{{ name }} さんの今日の運勢</p>{% endif %}
+        <p class="rank">レベル <span>{{ rank }}</span> / 5</p>
+        <div class="meter">
+            {% for i in range(1, 6) %}
+            <div class="cell{% if i <= rank %} on{% endif %}"></div>
+            {% endfor %}
+        </div>
+        <p class="message">{{ message }}</p>
+        {% if rokusei %}
+        <section class="rokusei">
+            <h2>六星占術</h2>
+            <p>あなたは <strong>{{ rokusei.star }}（{{ rokusei.sign }}）</strong>{% if rokusei.reigou %}の霊合星人{% endif %}です</p>
+            {% if rokusei.in_daisakkai %}
+            <p class="warn">今まさに大殺界の真っ最中です</p>
+            {% else %}
+            <p>次の大殺界はこちら</p>
+            {% endif %}
+            <ul>
+                <li>{{ rokusei.years[0] }}年：陰影</li>
+                <li>{{ rokusei.years[1] }}年：停止</li>
+                <li>{{ rokusei.years[2] }}年：減退</li>
+            </ul>
+        </section>
+        {% endif %}
+        <button type="button" onclick="window.history.back(); return false;">もう一度占う</button>
+    </main>
+</body>
+</html>

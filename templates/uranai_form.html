@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のこよみ占い</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>今日のこよみ占い</h1>
+        <p class="lead">名前と生年月日から、今日の運勢を5段階で占います。</p>
+        <form action="/uranai/play" method="POST">
+            <label for="name">名前</label>
+            <input type="text" id="name" name="name" placeholder="例：愛工太郎">
+            <label for="birthday">生年月日</label>
+            <input type="date" id="birthday" name="birthday">
+            <button type="submit">占う</button>
+        </form>
+        <p class="back"><a href="/">トップへ戻る</a></p>
+    </main>
+</body>
+</html>
